@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { FaShoppingBag, FaUser, FaBars, FaTimes, FaSun, FaMoon, FaLeaf, FaWarehouse, FaUserShield } from 'react-icons/fa';
 
 const Header = () => {
     const { user, logout } = useContext(AuthContext);
@@ -17,11 +18,12 @@ const Header = () => {
     };
 
     const navLinks = [
-        { name: 'Marketplace', path: '/marketplace', roles: ['buyer', 'farmer', 'admin'] },
+        { name: 'Marketplace', path: '/marketplace', roles: ['buyer', 'farmer'] },
         { name: 'My Crops', path: '/my-crops', roles: ['farmer'] },
         { name: 'Add Crop', path: '/add-crop', roles: ['farmer'] },
         { name: 'My Warehouse', path: '/warehouse-dashboard', roles: ['warehouse_owner'] },
         { name: 'Find Storage', path: '/warehouses', roles: ['farmer'] },
+        { name: 'Admin Panel', path: '/admin-dashboard', roles: ['admin'] },
         { name: 'Incoming Orders', path: '/farmer-orders', roles: ['farmer'] },
         { name: 'Cart', path: '/cart', roles: ['buyer'] },
         { name: 'My Orders', path: '/orders', roles: ['buyer'] },

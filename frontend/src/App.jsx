@@ -21,7 +21,10 @@ import FarmerOrders from './pages/farmer/FarmerOrders';
 import Home from './pages/common/Home';
 import CropDetails from './pages/common/CropDetails';
 import WarehouseOwnerDashboard from './pages/warehouse/WarehouseOwnerDashboard';
+
 import WarehouseList from './pages/warehouse/WarehouseList';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import Contact from './pages/common/Contact';
 
 import MainLayout from './components/common/MainLayout';
 
@@ -48,12 +51,20 @@ function App() {
                     </MainLayout>
                   }
                 />
+                <Route
+                  path="/contact"
+                  element={
+                    <MainLayout>
+                      <Contact />
+                    </MainLayout>
+                  }
+                />
 
                 {/* Marketplace */}
                 <Route
                   path="/marketplace"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer', 'buyer', 'warehouse_owner']}>
                       <MainLayout>
                         <Marketplace />
                       </MainLayout>
@@ -63,7 +74,7 @@ function App() {
                 <Route
                   path="/crop/:id"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer', 'buyer', 'warehouse_owner']}>
                       <MainLayout>
                         <CropDetails />
                       </MainLayout>
@@ -74,7 +85,7 @@ function App() {
                 <Route
                   path="/cart"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer', 'buyer', 'warehouse_owner']}>
                       <MainLayout>
                         <Cart />
                       </MainLayout>
@@ -84,7 +95,7 @@ function App() {
                 <Route
                   path="/add-crop"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer']}>
                       <MainLayout>
                         <AddCrop />
                       </MainLayout>
@@ -94,7 +105,7 @@ function App() {
                 <Route
                   path="/chat"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer', 'buyer', 'warehouse_owner']}>
                       <MainLayout>
                         <Chat />
                       </MainLayout>
@@ -114,7 +125,7 @@ function App() {
                 <Route
                   path="/my-crops"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer']}>
                       <MainLayout>
                         <MyCrops />
                       </MainLayout>
@@ -124,7 +135,7 @@ function App() {
                 <Route
                   path="/orders"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['buyer']}>
                       <MainLayout>
                         <OrderHistory />
                       </MainLayout>
@@ -134,7 +145,7 @@ function App() {
                 <Route
                   path="/farmer-orders"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer']}>
                       <MainLayout>
                         <FarmerOrders />
                       </MainLayout>
@@ -146,7 +157,7 @@ function App() {
                 <Route
                   path="/warehouse-dashboard"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['warehouse_owner']}>
                       <MainLayout>
                         <WarehouseOwnerDashboard />
                       </MainLayout>
@@ -156,9 +167,21 @@ function App() {
                 <Route
                   path="/warehouses"
                   element={
-                    <ProtectedRoute>
+                    <ProtectedRoute allowedRoles={['farmer', 'buyer', 'warehouse_owner']}>
                       <MainLayout>
                         <WarehouseList />
+                      </MainLayout>
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Admin Route */}
+                <Route
+                  path="/admin-dashboard"
+                  element={
+                    <ProtectedRoute allowedRoles={['admin']}>
+                      <MainLayout>
+                        <AdminDashboard />
                       </MainLayout>
                     </ProtectedRoute>
                   }

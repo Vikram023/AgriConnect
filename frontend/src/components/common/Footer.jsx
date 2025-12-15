@@ -33,29 +33,31 @@ const Footer = () => {
                     <div>
                         <h3 className="text-gray-900 dark:text-gray-100 font-semibold mb-4 text-sm uppercase tracking-wider">Platform</h3>
                         <ul className="space-y-3">
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Marketplace</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Sell Produce</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Community</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Pricing</a></li>
+                            <li><Link to="/marketplace" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Marketplace</Link></li>
+                            <li><Link to="/register" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Become a Seller</Link></li>
+                            <li><Link to="/warehouses" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Find Storage</Link></li>
                         </ul>
                     </div>
 
-                    {/* Support */}
+                    {/* Contact - Replaced Support */}
                     <div>
-                        <h3 className="text-gray-900 dark:text-gray-100 font-semibold mb-4 text-sm uppercase tracking-wider">Support</h3>
-                        <ul className="space-y-3">
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Help Center</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Safety Guide</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Contact Us</a></li>
-                            <li><a href="#" className="text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">Privacy Policy</a></li>
-                        </ul>
+                        <h3 className="text-gray-900 dark:text-gray-100 font-semibold mb-4 text-sm uppercase tracking-wider">Contact</h3>
+                        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">
+                            Have questions? We're here to help.
+                        </p>
+                        <Link
+                            to="/contact"
+                            className="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors"
+                        >
+                            Contact Us
+                        </Link>
                     </div>
 
                     {/* Newsletter */}
                     <div>
                         <h3 className="text-gray-900 dark:text-gray-100 font-semibold mb-4 text-sm uppercase tracking-wider">Stay Updated</h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">Subscribe to our newsletter for latest farming tips.</p>
-                        <form className="space-y-2">
+                        <p className="text-gray-500 dark:text-gray-400 text-sm mb-4">Subscribe for latest harvest news.</p>
+                        <form className="space-y-2" onSubmit={(e) => e.preventDefault()}>
                             <input
                                 type="email"
                                 placeholder="Enter your email"

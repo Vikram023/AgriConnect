@@ -41,6 +41,9 @@ const orderRoutes = require('./routes/orderRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const warehouseRoutes = require('./routes/warehouseRoutes');
 const storageRequestRoutes = require('./routes/storageRequestRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const publicRoutes = require('./routes/publicRoutes');
+const contactRoutes = require('./routes/contactRoutes');
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -51,6 +54,9 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/warehouses', warehouseRoutes);
 app.use('/api/storage-requests', storageRequestRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/public', publicRoutes);
+app.use('/api/contact', contactRoutes);
 
 // Serve static files
 const path = require('path');

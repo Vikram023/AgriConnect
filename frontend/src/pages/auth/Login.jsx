@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { AuthContext } from '../../context/AuthContext';
 import { toast } from 'react-toastify';
-import { FaGoogle, FaUser, FaTractor } from 'react-icons/fa';
+import { FaGoogle, FaUser, FaTractor, FaWarehouse } from 'react-icons/fa';
 
 const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
@@ -15,9 +15,14 @@ const Login = () => {
     const onSubmit = async (data) => {
         setIsLoading(true);
         try {
-            await login({ email: data.email, password: data.password });
+            const res = await login({ email: data.email, password: data.password });
             toast.success('Login successful!');
-            navigate('/');
+
+            if (res.user && res.user.role === 'admin') {
+                navigate('/admin-dashboard');
+            } else {
+                navigate('/');
+            }
         } catch (error) {
             toast.error(error.response?.data?.message || 'Login failed');
         } finally {
@@ -44,7 +49,7 @@ const Login = () => {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
                         {/* Farmer Card */}
                         <div
                             onClick={() => setRole('farmer')}
@@ -73,6 +78,22 @@ const Login = () => {
                                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Buyer</h3>
                                 <p className="mt-2 text-center text-gray-500 dark:text-gray-400">
                                     Login to explore fresh produce and connect with farmers.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Warehouse Owner Card */}
+                        <div
+                            onClick={() => setRole('warehouse_owner')}
+                            className="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer border border-transparent hover:border-orange-500 group"
+                        >
+                            <div className="flex flex-col items-center">
+                                <div className="p-4 bg-orange-100 dark:bg-orange-900 rounded-full mb-4 group-hover:bg-orange-600 transition-colors">
+                                    <FaWarehouse className="h-12 w-12 text-orange-600 dark:text-orange-400 group-hover:text-white transition-colors" />
+                                </div>
+                                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Warehouse</h3>
+                                <p className="mt-2 text-center text-gray-500 dark:text-gray-400">
+                                    Login to list storage and manage requests.
                                 </p>
                             </div>
                         </div>
